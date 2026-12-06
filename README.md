@@ -22,7 +22,7 @@ Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写
 
 | 文件 | 发布成 | 内容 |
 | --- | --- | --- |
-| `tools-lock.json` | `tools.json` | 工具固定版本 + 上游 URL + 每架构 SHA-256 + 许可证；产物为 ZIP |
+| `catalog-lock.json` | — | **唯一工具清单**：工具 + 版本/上游/许可证 + 安装配方（apt/pip/github/script） |
 | `skills-lock.json` | `skills.json` | Skill 包（`skills/<name>/SKILL.md` + references + LICENSE） |
 | `mcp-lock.json` | `mcp.json` | MCP 服务器**配置**（stdio/http/sse；不含可执行体） |
 | `sources.json` | `sources.json` | **社区索引**：本仓跟踪并入的第三方 / 社区来源清单（见下） |
@@ -36,8 +36,8 @@ Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写
 本仓不仅发布自己写的内容，也**跟踪社区来源**：`sources.json` 登记可并入的第三方源（github/http 清单），
 每个源给出定位（repo/path 或 url）、许可、启用状态与最近并入记录。流程：
 
-1. 在 `sources.json` 增加/更新一条来源（指向其 `tools.json`/`skills.json` 清单或 GitHub 仓）；
-2. `build_registry.py` 拉取、校验摘要、把条目并入本仓 `tools.json`/`skills.json`（同名以本仓锁定为准）；
+1. 在 `sources.json` 增加/更新一条来源（指向其工具/Skill 清单或 GitHub 仓）；
+2. `build_registry.py` 拉取、校验摘要、把条目并入本仓 `catalog-lock.json`/`skills-lock.json`（同名以本仓锁定为准）；
 3. 随下个 Release 一起发布——客户端只认本仓一个稳定索引，无需直连各社区源。
 
 这样既有「自编内容」，又能「汇聚社区索引」，符合破军式「一个目录统管 + 多来源并入」的组织方式。

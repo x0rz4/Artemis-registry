@@ -14,7 +14,7 @@
 
 - 在 `packaging/sources.json` 增加来源（github 仓或 http 清单 URL），注明 `kind` 与 `license`；
 - 启用前请确保：来源可访问、内容许可合规、清单带 SHA-256、无凭据/恶意载荷；
-- 启用后由 `build_registry.py` 拉取并入 `tools.json`/`skills.json`（同名以本仓锁定为准）。
+- 启用后把来源条目并入 `packaging/catalog-lock.json`/`skills-lock.json`（同名以本仓锁定为准）。
 
 ## 我要加一个 MCP 服务器
 

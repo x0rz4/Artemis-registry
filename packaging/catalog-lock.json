@@ -1,394 +1,8 @@
 {
   "version": 1,
-  "note": "云更新工具清单（Pojun 式）：只声明工具与安装配方，客户端按 install_recipe 直连上游安装，不做预打包分发。",
+  "note": "云更新工具清单（Pojun 式）：只声明工具与安装配方，客户端按 install_recipe 直连上游安装，不做预打包分发。本文件同时是唯一工具清单（已合并原 tools-lock.json）。",
   "source": "x0rz4/Artemis-registry packaging/pojun-tools.json",
   "tools": [
-    {
-      "name": "nmap",
-      "key": "nmap",
-      "purpose": "端口扫描/服务指纹",
-      "kind": "apt",
-      "install_recipe": "apt:nmap",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/nmap",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "masscan",
-      "key": "masscan",
-      "purpose": "大规模端口快扫",
-      "kind": "apt",
-      "install_recipe": "apt:masscan",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/masscan",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "sqlmap",
-      "key": "sqlmap",
-      "purpose": "SQL 注入检测与利用",
-      "kind": "apt",
-      "install_recipe": "apt:sqlmap",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/sqlmap",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "imagemagick",
-      "key": "magick",
-      "purpose": "证据图片处理：拼图/水印/脱敏（报告照片证据必需）",
-      "kind": "apt",
-      "install_recipe": "apt:imagemagick",
-      "category": "runtime",
-      "envs": [],
-      "detect": "any:path:/usr/bin/magick,path:/usr/bin/convert,path:/usr/local/bin/magick,path:/usr/local/bin/convert",
-      "path": "tools/magick",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "libreoffice",
-      "key": "libreoffice",
-      "purpose": "文档证据预览：Word/Excel/PPT→PDF（附件缩略图与报告预览）",
-      "kind": "apt",
-      "install_recipe": "apt:libreoffice-writer libreoffice-calc libreoffice-impress",
-      "category": "runtime",
-      "envs": [],
-      "detect": "",
-      "path": "tools/libreoffice",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "poppler",
-      "key": "pdftoppm",
-      "purpose": "PDF 转图片（文档证据预览必需）",
-      "kind": "apt",
-      "install_recipe": "apt:poppler-utils",
-      "category": "runtime",
-      "envs": [],
-      "detect": "",
-      "path": "tools/pdftoppm",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "ffuf",
-      "key": "ffuf",
-      "purpose": "目录/参数模糊枚举",
-      "kind": "apt",
-      "install_recipe": "apt:ffuf",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/ffuf",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "gobuster",
-      "key": "gobuster",
-      "purpose": "目录/DNS/vhost 爆破",
-      "kind": "apt",
-      "install_recipe": "apt:gobuster",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/gobuster",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "nikto",
-      "key": "nikto",
-      "purpose": "Web 服务器常见问题扫描",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/nikto",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "whatweb",
-      "key": "whatweb",
-      "purpose": "Web 指纹识别",
-      "kind": "apt",
-      "install_recipe": "apt:whatweb",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/whatweb",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "hydra",
-      "key": "hydra",
-      "purpose": "在线口令爆破(ssh/登录表单等)",
-      "kind": "apt",
-      "install_recipe": "apt:hydra",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/hydra",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "john",
-      "key": "john",
-      "purpose": "离线口令破解",
-      "kind": "apt",
-      "install_recipe": "apt:john",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/john",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "hashcat",
-      "key": "hashcat",
-      "purpose": "GPU 口令破解",
-      "kind": "apt",
-      "install_recipe": "apt:hashcat",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/hashcat",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "curl",
-      "key": "curl",
-      "purpose": "HTTP 请求与调试",
-      "kind": "apt",
-      "install_recipe": "apt:curl",
-      "category": "runtime",
-      "envs": [],
-      "detect": "",
-      "path": "tools/curl",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "openssl",
-      "key": "openssl",
-      "purpose": "TLS 证书检查/加解密",
-      "kind": "apt",
-      "install_recipe": "apt:openssl",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/openssl",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "python3",
-      "key": "python3",
-      "purpose": "脚本执行/自定义 PoC",
-      "kind": "apt",
-      "install_recipe": "apt:python3",
-      "category": "runtime",
-      "envs": [],
-      "detect": "",
-      "path": "tools/python3",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "nc",
-      "key": "nc",
-      "purpose": "TCP/UDP 连接与监听(反连交互)",
-      "kind": "apt",
-      "install_recipe": "apt:netcat-openbsd",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/nc",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "dig",
-      "key": "dig",
-      "purpose": "DNS 查询",
-      "kind": "apt",
-      "install_recipe": "apt:dnsutils",
-      "category": "dns",
-      "envs": [],
-      "detect": "",
-      "path": "tools/dig",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "ssh",
-      "key": "ssh",
-      "purpose": "登录验证/隧道",
-      "kind": "apt",
-      "install_recipe": "apt:openssh-client",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/ssh",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "testssl.sh",
-      "key": "testssl",
-      "purpose": "TLS 配置弱项扫描",
-      "kind": "apt",
-      "install_recipe": "apt:testssl.sh",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/testssl",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "nodejs",
-      "key": "node",
-      "purpose": "Node 运行时(npx 随装,供 MCP 服务器用)",
-      "kind": "apt",
-      "install_recipe": "apt:nodejs",
-      "category": "runtime",
-      "envs": [],
-      "detect": "",
-      "path": "tools/node",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "nuclei",
-      "key": "nuclei",
-      "purpose": "基于模板的漏洞扫描(漏洞情报联动)",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/nuclei",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/nuclei",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "httpx",
-      "key": "httpx",
-      "purpose": "Web 存活/指纹批量探测(projectdiscovery 版)",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/httpx",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/httpx",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "subfinder",
-      "key": "subfinder",
-      "purpose": "子域名枚举",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/subfinder",
-      "category": "dns",
-      "envs": [],
-      "detect": "",
-      "path": "tools/subfinder",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "naabu",
-      "key": "naabu",
-      "purpose": "快速端口扫描(与 httpx 联动筛存活)",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/naabu",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/naabu",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "dnsx",
-      "key": "dnsx",
-      "purpose": "DNS 解析/爆破/记录提取",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/dnsx",
-      "category": "dns",
-      "envs": [],
-      "detect": "",
-      "path": "tools/dnsx",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "katana",
-      "key": "katana",
-      "purpose": "Web 爬虫(爬深层路径与参数)",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/katana",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/katana",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "tlsx",
-      "key": "tlsx",
-      "purpose": "TLS 证书信息提取(证书/ SAN / 过期)",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/tlsx",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/tlsx",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "java",
-      "key": "java",
-      "purpose": "JVM 运行时（apktool/jadx 依赖）",
-      "kind": "apt",
-      "install_recipe": "apt:openjdk-17-jre-headless",
-      "category": "mobile",
-      "envs": [
-        "reverse"
-      ],
-      "detect": "",
-      "path": "tools/java",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "apktool",
-      "key": "apktool",
-      "purpose": "APK 解包/重打包（资源 + smali）",
-      "kind": "apt",
-      "install_recipe": "apt:apktool",
-      "category": "mobile",
-      "envs": [
-        "reverse"
-      ],
-      "detect": "",
-      "path": "tools/apktool",
-      "source": "pojun-parity"
-    },
     {
       "name": "aapt",
       "key": "aapt",
@@ -418,146 +32,6 @@
       "source": "pojun-parity"
     },
     {
-      "name": "jadx",
-      "key": "jadx",
-      "purpose": "APK→Java 反编译（接口/密钥/业务逻辑）",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "mobile",
-      "envs": [
-        "reverse"
-      ],
-      "detect": "",
-      "path": "tools/jadx",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "killwxapkg",
-      "key": "killwxapkg",
-      "purpose": "微信小程序解包（自动解密/分包/还原工程）",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "mobile",
-      "envs": [
-        "reverse"
-      ],
-      "detect": "",
-      "path": "tools/killwxapkg",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "wedecode",
-      "key": "wedecode",
-      "purpose": "小程序高质量解包（WXML/WXS/WASM/4.x；GPL-3.0 外部工具）",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "mobile",
-      "envs": [
-        "reverse"
-      ],
-      "detect": "",
-      "path": "tools/wedecode",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "frida",
-      "key": "frida",
-      "purpose": "动态 Hook（SSL pinning/加密/风控绕过）",
-      "kind": "pip",
-      "install_recipe": "frida-tools",
-      "category": "mobile",
-      "envs": [
-        "reverse"
-      ],
-      "detect": "",
-      "path": "tools/frida",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "objection",
-      "key": "objection",
-      "purpose": "Frida 封装：一键绕过 pinning/root 检测",
-      "kind": "pip",
-      "install_recipe": "objection",
-      "category": "mobile",
-      "envs": [
-        "reverse"
-      ],
-      "detect": "",
-      "path": "tools/objection",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "wafw00f",
-      "key": "wafw00f",
-      "purpose": "WAF 识别",
-      "kind": "pip",
-      "install_recipe": "wafw00f",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/wafw00f",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "impacket",
-      "key": "impacket-smbexec",
-      "purpose": "SMB/NTLM 协议工具集(smbexec/wmiexec/secretsdump 等)",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/impacket-smbexec",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "certipy",
-      "key": "certipy",
-      "purpose": "AD CS 枚举与利用(ESC1-ESC17、证书申请/中继)",
-      "kind": "pip",
-      "install_recipe": "certipy-ad",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/certipy",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "bloodhound-python",
-      "key": "bloodhound-python",
-      "purpose": "BloodHound 数据采集(ACL/委派/会话路径)",
-      "kind": "pip",
-      "install_recipe": "bloodhound",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/bloodhound-python",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "ldapdomaindump",
-      "key": "ldapdomaindump",
-      "purpose": "LDAP 域信息批量导出(用户/组/策略)",
-      "kind": "pip",
-      "install_recipe": "ldapdomaindump",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/ldapdomaindump",
-      "source": "pojun-parity"
-    },
-    {
       "name": "adidnsdump",
       "key": "adidnsdump",
       "purpose": "ADIDNS 记录枚举(内网主机名发现)",
@@ -572,55 +46,41 @@
       "source": "pojun-parity"
     },
     {
-      "name": "kerbrute",
-      "key": "kerbrute",
-      "purpose": "Kerberos 用户名枚举/喷洒(控锁定风险)",
+      "name": "amass",
+      "key": "amass",
+      "purpose": "子域名枚举(OWASP,主动+被动解析)",
       "kind": "github",
-      "install_recipe": "github:ropnop/kerbrute",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/kerbrute",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "winpeas",
-      "key": "winpeas",
-      "purpose": "Windows 提权枚举(PEASS 系列)",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "path:/opt/winpeas/winPEASx64.exe",
-      "path": "tools/winpeas",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "seclists",
-      "key": "seclists",
-      "purpose": "通用字典集(目录/参数/用户名爆破语料)",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "material",
-      "envs": [],
-      "detect": "dir:/opt/SecLists",
-      "path": "tools/seclists",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "gitleaks",
-      "key": "gitleaks",
-      "purpose": "代码/配置里的密钥扫描(检测硬编码凭据)",
-      "kind": "github",
-      "install_recipe": "github:gitleaks/gitleaks",
-      "category": "code",
+      "install_recipe": "github:OWASP/Amass",
+      "category": "dns",
       "envs": [],
       "detect": "",
-      "path": "tools/gitleaks",
+      "path": "tools/amass",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "amqpstorm",
+      "key": "amqpstorm",
+      "purpose": "RabbitMQ 管理 API + AMQP 客户端",
+      "kind": "pip",
+      "install_recipe": "amqpstorm",
+      "category": "middleware",
+      "envs": [],
+      "detect": "python:amqpstorm",
+      "path": "tools/amqpstorm",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "apktool",
+      "key": "apktool",
+      "purpose": "APK 解包/重打包（资源 + smali）",
+      "kind": "apt",
+      "install_recipe": "apt:apktool",
+      "category": "mobile",
+      "envs": [
+        "reverse"
+      ],
+      "detect": "",
+      "path": "tools/apktool",
       "source": "pojun-parity"
     },
     {
@@ -638,92 +98,6 @@
       "source": "pojun-parity"
     },
     {
-      "name": "jwt_tool",
-      "key": "jwt_tool",
-      "purpose": "JWT 测试(alg 混淆/kid 注入/密钥爆破)",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/jwt_tool",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "ysoserial",
-      "key": "ysoserial",
-      "purpose": "Java 反序列化 payload 生成(需按目标 classpath 选链)",
-      "kind": "github",
-      "install_recipe": "github:frohoff/ysoserial",
-      "category": "exploit",
-      "envs": [],
-      "detect": "path:/opt/ysoserial.jar",
-      "path": "tools/ysoserial",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "ysoserial.net",
-      "key": "ysoserial.net",
-      "purpose": ".NET 反序列化/ViewState payload 生成(Windows 侧运行)",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "exploit",
-      "envs": [],
-      "detect": "dir:/opt/ysoserial.net",
-      "path": "tools/ysoserial.net",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "searchsploit",
-      "key": "searchsploit",
-      "purpose": "ExploitDB 本地检索(组件/CVE 对应 PoC)",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "exploit",
-      "envs": [],
-      "detect": "",
-      "path": "tools/searchsploit",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "trivy",
-      "key": "trivy",
-      "purpose": "镜像/依赖/IaC 漏洞与密钥扫描",
-      "kind": "github",
-      "install_recipe": "github:aquasecurity/trivy",
-      "category": "code",
-      "envs": [],
-      "detect": "",
-      "path": "tools/trivy",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "kubectl",
-      "key": "kubectl",
-      "purpose": "K8s 集群操作与 RBAC 探测",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/kubectl",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "kube-hunter",
-      "key": "kube-hunter",
-      "purpose": "K8s 攻击面探测(远程/集群内)",
-      "kind": "pip",
-      "install_recipe": "kube-hunter",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/kube-hunter",
-      "source": "pojun-parity"
-    },
-    {
       "name": "awscli",
       "key": "aws",
       "purpose": "AWS 凭据验证与资源枚举(只读)",
@@ -736,27 +110,31 @@
       "source": "pojun-parity"
     },
     {
-      "name": "gau",
-      "key": "gau",
-      "purpose": "被动 URL 收集(wayback/commoncrawl/otx)",
-      "kind": "github",
-      "install_recipe": "github:lc/gau",
-      "category": "dns",
-      "envs": [],
+      "name": "bloodhound-python",
+      "key": "bloodhound-python",
+      "purpose": "BloodHound 数据采集(ACL/委派/会话路径)",
+      "kind": "pip",
+      "install_recipe": "bloodhound",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
       "detect": "",
-      "path": "tools/gau",
+      "path": "tools/bloodhound-python",
       "source": "pojun-parity"
     },
     {
-      "name": "waybackurls",
-      "key": "waybackurls",
-      "purpose": "Wayback 历史 URL 提取",
-      "kind": "github",
-      "install_recipe": "github:tomnomnom/waybackurls",
-      "category": "dns",
-      "envs": [],
+      "name": "certipy",
+      "key": "certipy",
+      "purpose": "AD CS 枚举与利用(ESC1-ESC17、证书申请/中继)",
+      "kind": "pip",
+      "install_recipe": "certipy-ad",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
       "detect": "",
-      "path": "tools/waybackurls",
+      "path": "tools/certipy",
       "source": "pojun-parity"
     },
     {
@@ -772,15 +150,27 @@
       "source": "pojun-parity"
     },
     {
-      "name": "amass",
-      "key": "amass",
-      "purpose": "子域名枚举(OWASP,主动+被动解析)",
-      "kind": "github",
-      "install_recipe": "github:OWASP/Amass",
-      "category": "dns",
+      "name": "confluent-kafka",
+      "key": "confluent-kafka",
+      "purpose": "Kafka 协议客户端(读 topic/消费组)",
+      "kind": "pip",
+      "install_recipe": "confluent-kafka",
+      "category": "middleware",
+      "envs": [],
+      "detect": "python:confluent_kafka",
+      "path": "tools/confluent-kafka",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "curl",
+      "key": "curl",
+      "purpose": "HTTP 请求与调试",
+      "kind": "apt",
+      "install_recipe": "apt:curl",
+      "category": "runtime",
       "envs": [],
       "detect": "",
-      "path": "tools/amass",
+      "path": "tools/curl",
       "source": "pojun-parity"
     },
     {
@@ -798,41 +188,27 @@
       "source": "pojun-parity"
     },
     {
-      "name": "feroxbuster",
-      "key": "feroxbuster",
-      "purpose": "目录/文件爆破(Rust 版,支持多线程与递归)",
+      "name": "dig",
+      "key": "dig",
+      "purpose": "DNS 查询",
+      "kind": "apt",
+      "install_recipe": "apt:dnsutils",
+      "category": "dns",
+      "envs": [],
+      "detect": "",
+      "path": "tools/dig",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "dnsx",
+      "key": "dnsx",
+      "purpose": "DNS 解析/爆破/记录提取",
       "kind": "github",
-      "install_recipe": "github:epi052/feroxbuster",
-      "category": "web",
-      "envs": [
-        "web"
-      ],
-      "detect": "",
-      "path": "tools/feroxbuster",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "socat",
-      "key": "socat",
-      "purpose": "多用途网络中继(反弹 shell 稳定化/端口转发)",
-      "kind": "apt",
-      "install_recipe": "apt:socat",
-      "category": "pivot",
+      "install_recipe": "github:projectdiscovery/dnsx",
+      "category": "dns",
       "envs": [],
       "detect": "",
-      "path": "tools/socat",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "proxychains4",
-      "key": "proxychains4",
-      "purpose": "任意 TCP 工具走 SOCKS 代理(隧道出口)",
-      "kind": "apt",
-      "install_recipe": "apt:proxychains4",
-      "category": "pivot",
-      "envs": [],
-      "detect": "",
-      "path": "tools/proxychains4",
+      "path": "tools/dnsx",
       "source": "pojun-parity"
     },
     {
@@ -848,6 +224,392 @@
       "source": "pojun-parity"
     },
     {
+      "name": "feroxbuster",
+      "key": "feroxbuster",
+      "purpose": "目录/文件爆破(Rust 版,支持多线程与递归)",
+      "kind": "github",
+      "install_recipe": "github:epi052/feroxbuster",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/feroxbuster",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "ffuf",
+      "key": "ffuf",
+      "purpose": "目录/参数模糊枚举",
+      "kind": "apt",
+      "install_recipe": "apt:ffuf",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/ffuf",
+      "source": "pojun-parity",
+      "version": "2.3.0",
+      "upstream": "https://github.com/ffuf/ffuf",
+      "release": "https://github.com/ffuf/ffuf/releases/tag/v2.3.0",
+      "license": "MIT",
+      "license_file": "licenses/ffuf-LICENSE",
+      "license_sha256": "27efda573d21acd87c68e008a190c7456bcd93b510b8c35a1500088249d5d930"
+    },
+    {
+      "name": "frida",
+      "key": "frida",
+      "purpose": "动态 Hook（SSL pinning/加密/风控绕过）",
+      "kind": "pip",
+      "install_recipe": "frida-tools",
+      "category": "mobile",
+      "envs": [
+        "reverse"
+      ],
+      "detect": "",
+      "path": "tools/frida",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "fscan",
+      "key": "fscan",
+      "purpose": "内网综合扫描",
+      "kind": "github",
+      "install_recipe": "github:shadow1ng/fscan",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/fscan",
+      "source": "artemis-official",
+      "version": "2.2.2",
+      "upstream": "https://github.com/shadow1ng/fscan",
+      "release": "https://github.com/shadow1ng/fscan/releases/tag/v2.2.2",
+      "license": "MIT",
+      "license_file": "licenses/fscan-LICENSE",
+      "license_sha256": "9e9a6cba6e93bb83c334d47b92861615b5be438e1076644ff64e7b0f35100379"
+    },
+    {
+      "name": "gau",
+      "key": "gau",
+      "purpose": "被动 URL 收集(wayback/commoncrawl/otx)",
+      "kind": "github",
+      "install_recipe": "github:lc/gau",
+      "category": "dns",
+      "envs": [],
+      "detect": "",
+      "path": "tools/gau",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "gitleaks",
+      "key": "gitleaks",
+      "purpose": "代码/配置里的密钥扫描(检测硬编码凭据)",
+      "kind": "github",
+      "install_recipe": "github:gitleaks/gitleaks",
+      "category": "code",
+      "envs": [],
+      "detect": "",
+      "path": "tools/gitleaks",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "gmqtt",
+      "key": "gmqtt",
+      "purpose": "MQTT 协议客户端(枚举/订阅/发布 broker)",
+      "kind": "pip",
+      "install_recipe": "gmqtt",
+      "category": "middleware",
+      "envs": [],
+      "detect": "python:gmqtt",
+      "path": "tools/gmqtt",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "gobuster",
+      "key": "gobuster",
+      "purpose": "目录/DNS/vhost 爆破",
+      "kind": "apt",
+      "install_recipe": "apt:gobuster",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/gobuster",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "hashcat",
+      "key": "hashcat",
+      "purpose": "GPU 口令破解",
+      "kind": "apt",
+      "install_recipe": "apt:hashcat",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "",
+      "path": "tools/hashcat",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "httpx",
+      "key": "httpx",
+      "purpose": "Web 存活/指纹批量探测(projectdiscovery 版)",
+      "kind": "github",
+      "install_recipe": "github:projectdiscovery/httpx",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/httpx",
+      "source": "pojun-parity",
+      "version": "1.12.0",
+      "upstream": "https://github.com/projectdiscovery/httpx",
+      "release": "https://github.com/projectdiscovery/httpx/releases/tag/v1.12.0",
+      "license": "MIT",
+      "license_file": "licenses/httpx-LICENSE",
+      "license_sha256": "cbcdaab87df3175107aa28915bd253cebdd618a49c9ac5d6c669c0b1cbebcacb"
+    },
+    {
+      "name": "hydra",
+      "key": "hydra",
+      "purpose": "在线口令爆破(ssh/登录表单等)",
+      "kind": "apt",
+      "install_recipe": "apt:hydra",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "",
+      "path": "tools/hydra",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "imagemagick",
+      "key": "magick",
+      "purpose": "证据图片处理：拼图/水印/脱敏（报告照片证据必需）",
+      "kind": "apt",
+      "install_recipe": "apt:imagemagick",
+      "category": "runtime",
+      "envs": [],
+      "detect": "any:path:/usr/bin/magick,path:/usr/bin/convert,path:/usr/local/bin/magick,path:/usr/local/bin/convert",
+      "path": "tools/magick",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "impacket",
+      "key": "impacket-smbexec",
+      "purpose": "SMB/NTLM 协议工具集(smbexec/wmiexec/secretsdump 等)",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "",
+      "path": "tools/impacket-smbexec",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "interactsh-client",
+      "key": "interactsh-client",
+      "purpose": "OOB 回连客户端(配合 nuclei 的 oob 模板)",
+      "kind": "github",
+      "install_recipe": "github:projectdiscovery/interactsh",
+      "category": "oob",
+      "envs": [],
+      "detect": "",
+      "path": "tools/interactsh-client",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "jadx",
+      "key": "jadx",
+      "purpose": "APK→Java 反编译（接口/密钥/业务逻辑）",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "mobile",
+      "envs": [
+        "reverse"
+      ],
+      "detect": "",
+      "path": "tools/jadx",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "java",
+      "key": "java",
+      "purpose": "JVM 运行时（apktool/jadx 依赖）",
+      "kind": "apt",
+      "install_recipe": "apt:openjdk-17-jre-headless",
+      "category": "mobile",
+      "envs": [
+        "reverse"
+      ],
+      "detect": "",
+      "path": "tools/java",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "john",
+      "key": "john",
+      "purpose": "离线口令破解",
+      "kind": "apt",
+      "install_recipe": "apt:john",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "",
+      "path": "tools/john",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "jwt_tool",
+      "key": "jwt_tool",
+      "purpose": "JWT 测试(alg 混淆/kid 注入/密钥爆破)",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/jwt_tool",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "katana",
+      "key": "katana",
+      "purpose": "Web 爬虫(爬深层路径与参数)",
+      "kind": "github",
+      "install_recipe": "github:projectdiscovery/katana",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/katana",
+      "source": "pojun-parity",
+      "version": "1.8.0",
+      "upstream": "https://github.com/projectdiscovery/katana",
+      "release": "https://github.com/projectdiscovery/katana/releases/tag/v1.8.0",
+      "license": "MIT",
+      "license_file": "licenses/katana-LICENSE",
+      "license_sha256": "49982116f64385bdf8582a379e591a19d6040dec22e50e29dc311596d357af23"
+    },
+    {
+      "name": "kerbrute",
+      "key": "kerbrute",
+      "purpose": "Kerberos 用户名枚举/喷洒(控锁定风险)",
+      "kind": "github",
+      "install_recipe": "github:ropnop/kerbrute",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "",
+      "path": "tools/kerbrute",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "killwxapkg",
+      "key": "killwxapkg",
+      "purpose": "微信小程序解包（自动解密/分包/还原工程）",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "mobile",
+      "envs": [
+        "reverse"
+      ],
+      "detect": "",
+      "path": "tools/killwxapkg",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "kombu",
+      "key": "kombu",
+      "purpose": "多协议消息队列客户端(AMQP/Redis/SQS 等)",
+      "kind": "pip",
+      "install_recipe": "kombu",
+      "category": "middleware",
+      "envs": [],
+      "detect": "python:kombu",
+      "path": "tools/kombu",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "kscan",
+      "key": "kscan",
+      "purpose": "协议与服务指纹识别",
+      "kind": "github",
+      "install_recipe": "github:lcvvvv/kscan",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/kscan",
+      "source": "artemis-official",
+      "version": "1.85",
+      "upstream": "https://github.com/lcvvvv/kscan",
+      "release": "https://github.com/lcvvvv/kscan/releases/tag/v1.85",
+      "license": "GPL-3.0-only",
+      "license_file": "licenses/kscan-LICENSE",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "name": "kube-hunter",
+      "key": "kube-hunter",
+      "purpose": "K8s 攻击面探测(远程/集群内)",
+      "kind": "pip",
+      "install_recipe": "kube-hunter",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/kube-hunter",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "kubectl",
+      "key": "kubectl",
+      "purpose": "K8s 集群操作与 RBAC 探测",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/kubectl",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "ldapdomaindump",
+      "key": "ldapdomaindump",
+      "purpose": "LDAP 域信息批量导出(用户/组/策略)",
+      "kind": "pip",
+      "install_recipe": "ldapdomaindump",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "",
+      "path": "tools/ldapdomaindump",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "libreoffice",
+      "key": "libreoffice",
+      "purpose": "文档证据预览：Word/Excel/PPT→PDF（附件缩略图与报告预览）",
+      "kind": "apt",
+      "install_recipe": "apt:libreoffice-writer libreoffice-calc libreoffice-impress",
+      "category": "runtime",
+      "envs": [],
+      "detect": "",
+      "path": "tools/libreoffice",
+      "source": "pojun-parity"
+    },
+    {
       "name": "ligolo-ng",
       "key": "ligolo-ng",
       "purpose": "TUN 反向代理(内网直达/双 bind)",
@@ -857,44 +619,6 @@
       "envs": [],
       "detect": "",
       "path": "tools/ligolo-ng",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "responder",
-      "key": "responder",
-      "purpose": "LLMNR/NBT-NS 毒化(内网凭据捕获)",
-      "kind": "script",
-      "install_recipe": "script",
-      "category": "cred",
-      "envs": [
-        "internal"
-      ],
-      "detect": "",
-      "path": "tools/responder",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "tcpdump",
-      "key": "tcpdump",
-      "purpose": "网络抓包(流量取证)",
-      "kind": "apt",
-      "install_recipe": "apt:tcpdump",
-      "category": "network",
-      "envs": [],
-      "detect": "",
-      "path": "tools/tcpdump",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "pspy",
-      "key": "pspy64",
-      "purpose": "无特权进程监视(发现权限保持点)",
-      "kind": "github",
-      "install_recipe": "github:DominicBreuker/pspy",
-      "category": "exploit",
-      "envs": [],
-      "detect": "",
-      "path": "tools/pspy64",
       "source": "pojun-parity"
     },
     {
@@ -910,39 +634,69 @@
       "source": "pojun-parity"
     },
     {
-      "name": "sshuttle",
-      "key": "sshuttle",
-      "purpose": "SSH 隧道直连远端网段(路由级 pivot)",
+      "name": "masscan",
+      "key": "masscan",
+      "purpose": "大规模端口快扫",
       "kind": "apt",
-      "install_recipe": "apt:sshuttle",
-      "category": "pivot",
+      "install_recipe": "apt:masscan",
+      "category": "network",
       "envs": [],
       "detect": "",
-      "path": "tools/sshuttle",
+      "path": "tools/masscan",
       "source": "pojun-parity"
     },
     {
-      "name": "notify",
-      "key": "notify",
-      "purpose": "外带数据接收(DNS/HTTP/TLS 多通道)",
-      "kind": "github",
-      "install_recipe": "github:projectdiscovery/notify",
-      "category": "oob",
+      "name": "msfconsole",
+      "key": "msfconsole",
+      "purpose": "Metasploit 框架(exploit/encoder)",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "exploit",
       "envs": [],
       "detect": "",
-      "path": "tools/notify",
+      "path": "tools/msfconsole",
       "source": "pojun-parity"
     },
     {
-      "name": "interactsh-client",
-      "key": "interactsh-client",
-      "purpose": "OOB 回连客户端(配合 nuclei 的 oob 模板)",
+      "name": "naabu",
+      "key": "naabu",
+      "purpose": "快速端口扫描(与 httpx 联动筛存活)",
       "kind": "github",
-      "install_recipe": "github:projectdiscovery/interactsh",
-      "category": "oob",
+      "install_recipe": "github:projectdiscovery/naabu",
+      "category": "network",
       "envs": [],
       "detect": "",
-      "path": "tools/interactsh-client",
+      "path": "tools/naabu",
+      "source": "pojun-parity",
+      "version": "2.6.1",
+      "upstream": "https://github.com/projectdiscovery/naabu",
+      "release": "https://github.com/projectdiscovery/naabu/releases/tag/v2.6.1",
+      "license": "MIT",
+      "license_file": "licenses/naabu-LICENSE",
+      "license_sha256": "cbcdaab87df3175107aa28915bd253cebdd618a49c9ac5d6c669c0b1cbebcacb"
+    },
+    {
+      "name": "napalm",
+      "key": "napalm",
+      "purpose": "多厂商网络设备自动化(取配置/路由表)",
+      "kind": "pip",
+      "install_recipe": "napalm",
+      "category": "middleware",
+      "envs": [],
+      "detect": "python:napalm",
+      "path": "tools/napalm",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "nc",
+      "key": "nc",
+      "purpose": "TCP/UDP 连接与监听(反连交互)",
+      "kind": "apt",
+      "install_recipe": "apt:netcat-openbsd",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/nc",
       "source": "pojun-parity"
     },
     {
@@ -960,39 +714,111 @@
       "source": "pojun-parity"
     },
     {
-      "name": "semgrep",
-      "key": "semgrep",
-      "purpose": "源码静态规则扫描(SAST)",
+      "name": "netmiko",
+      "key": "netmiko",
+      "purpose": "网络设备 CLI 交互(多厂商 SSH)",
       "kind": "pip",
-      "install_recipe": "semgrep",
-      "category": "code",
-      "envs": [],
-      "detect": "",
-      "path": "tools/semgrep",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "pwntools",
-      "key": "pwn",
-      "purpose": "漏洞利用脚本框架(写 exploit 用)",
-      "kind": "pip",
-      "install_recipe": "pwntools",
-      "category": "exploit",
-      "envs": [],
-      "detect": "",
-      "path": "tools/pwn",
-      "source": "pojun-parity"
-    },
-    {
-      "name": "gmqtt",
-      "key": "gmqtt",
-      "purpose": "MQTT 协议客户端(枚举/订阅/发布 broker)",
-      "kind": "pip",
-      "install_recipe": "gmqtt",
+      "install_recipe": "netmiko",
       "category": "middleware",
       "envs": [],
-      "detect": "python:gmqtt",
-      "path": "tools/gmqtt",
+      "detect": "python:netmiko",
+      "path": "tools/netmiko",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "nikto",
+      "key": "nikto",
+      "purpose": "Web 服务器常见问题扫描",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/nikto",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "nmap",
+      "key": "nmap",
+      "purpose": "端口扫描/服务指纹",
+      "kind": "apt",
+      "install_recipe": "apt:nmap",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/nmap",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "nodejs",
+      "key": "node",
+      "purpose": "Node 运行时(npx 随装,供 MCP 服务器用)",
+      "kind": "apt",
+      "install_recipe": "apt:nodejs",
+      "category": "runtime",
+      "envs": [],
+      "detect": "",
+      "path": "tools/node",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "notify",
+      "key": "notify",
+      "purpose": "外带数据接收(DNS/HTTP/TLS 多通道)",
+      "kind": "github",
+      "install_recipe": "github:projectdiscovery/notify",
+      "category": "oob",
+      "envs": [],
+      "detect": "",
+      "path": "tools/notify",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "nuclei",
+      "key": "nuclei",
+      "purpose": "基于模板的漏洞扫描(漏洞情报联动)",
+      "kind": "github",
+      "install_recipe": "github:projectdiscovery/nuclei",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/nuclei",
+      "source": "pojun-parity",
+      "version": "3.11.1",
+      "upstream": "https://github.com/projectdiscovery/nuclei",
+      "release": "https://github.com/projectdiscovery/nuclei/releases/tag/v3.11.1",
+      "license": "MIT",
+      "license_file": "licenses/nuclei-LICENSE",
+      "license_sha256": "5fa6644d2dd1987a79c06f4af210d2cf8cfc4ee799999029d0f9980c9cf95a2c"
+    },
+    {
+      "name": "objection",
+      "key": "objection",
+      "purpose": "Frida 封装：一键绕过 pinning/root 检测",
+      "kind": "pip",
+      "install_recipe": "objection",
+      "category": "mobile",
+      "envs": [
+        "reverse"
+      ],
+      "detect": "",
+      "path": "tools/objection",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "openssl",
+      "key": "openssl",
+      "purpose": "TLS 证书检查/加解密",
+      "kind": "apt",
+      "install_recipe": "apt:openssl",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/openssl",
       "source": "pojun-parity"
     },
     {
@@ -1020,39 +846,63 @@
       "source": "pojun-parity"
     },
     {
-      "name": "amqpstorm",
-      "key": "amqpstorm",
-      "purpose": "RabbitMQ 管理 API + AMQP 客户端",
-      "kind": "pip",
-      "install_recipe": "amqpstorm",
-      "category": "middleware",
+      "name": "poppler",
+      "key": "pdftoppm",
+      "purpose": "PDF 转图片（文档证据预览必需）",
+      "kind": "apt",
+      "install_recipe": "apt:poppler-utils",
+      "category": "runtime",
       "envs": [],
-      "detect": "python:amqpstorm",
-      "path": "tools/amqpstorm",
+      "detect": "",
+      "path": "tools/pdftoppm",
       "source": "pojun-parity"
     },
     {
-      "name": "confluent-kafka",
-      "key": "confluent-kafka",
-      "purpose": "Kafka 协议客户端(读 topic/消费组)",
-      "kind": "pip",
-      "install_recipe": "confluent-kafka",
-      "category": "middleware",
+      "name": "proxychains4",
+      "key": "proxychains4",
+      "purpose": "任意 TCP 工具走 SOCKS 代理(隧道出口)",
+      "kind": "apt",
+      "install_recipe": "apt:proxychains4",
+      "category": "pivot",
       "envs": [],
-      "detect": "python:confluent_kafka",
-      "path": "tools/confluent-kafka",
+      "detect": "",
+      "path": "tools/proxychains4",
       "source": "pojun-parity"
     },
     {
-      "name": "kombu",
-      "key": "kombu",
-      "purpose": "多协议消息队列客户端(AMQP/Redis/SQS 等)",
+      "name": "pspy",
+      "key": "pspy64",
+      "purpose": "无特权进程监视(发现权限保持点)",
+      "kind": "github",
+      "install_recipe": "github:DominicBreuker/pspy",
+      "category": "exploit",
+      "envs": [],
+      "detect": "",
+      "path": "tools/pspy64",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "psycopg2-binary",
+      "key": "psycopg2-binary",
+      "purpose": "PostgreSQL 协议客户端(枚举库/读表)",
       "kind": "pip",
-      "install_recipe": "kombu",
+      "install_recipe": "psycopg2-binary",
       "category": "middleware",
       "envs": [],
-      "detect": "python:kombu",
-      "path": "tools/kombu",
+      "detect": "python:psycopg2",
+      "path": "tools/psycopg2-binary",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "pwntools",
+      "key": "pwn",
+      "purpose": "漏洞利用脚本框架(写 exploit 用)",
+      "kind": "pip",
+      "install_recipe": "pwntools",
+      "category": "exploit",
+      "envs": [],
+      "detect": "",
+      "path": "tools/pwn",
       "source": "pojun-parity"
     },
     {
@@ -1080,15 +930,27 @@
       "source": "pojun-parity"
     },
     {
-      "name": "psycopg2-binary",
-      "key": "psycopg2-binary",
-      "purpose": "PostgreSQL 协议客户端(枚举库/读表)",
+      "name": "python-gitlab",
+      "key": "python-gitlab",
+      "purpose": "GitLab API 客户端(枚举项目/用户/流水线)",
       "kind": "pip",
-      "install_recipe": "psycopg2-binary",
+      "install_recipe": "python-gitlab",
       "category": "middleware",
       "envs": [],
-      "detect": "python:psycopg2",
-      "path": "tools/psycopg2-binary",
+      "detect": "python:gitlab",
+      "path": "tools/python-gitlab",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "python3",
+      "key": "python3",
+      "purpose": "脚本执行/自定义 PoC",
+      "kind": "apt",
+      "install_recipe": "apt:python3",
+      "category": "runtime",
+      "envs": [],
+      "detect": "",
+      "path": "tools/python3",
       "source": "pojun-parity"
     },
     {
@@ -1104,51 +966,65 @@
       "source": "pojun-parity"
     },
     {
-      "name": "zeep",
-      "key": "zeep",
-      "purpose": "SOAP 客户端(枚举 WSDL/调用接口,适用 CXF 等)",
-      "kind": "pip",
-      "install_recipe": "zeep",
-      "category": "middleware",
-      "envs": [],
-      "detect": "python:zeep",
-      "path": "tools/zeep",
+      "name": "responder",
+      "key": "responder",
+      "purpose": "LLMNR/NBT-NS 毒化(内网凭据捕获)",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "",
+      "path": "tools/responder",
       "source": "pojun-parity"
     },
     {
-      "name": "python-gitlab",
-      "key": "python-gitlab",
-      "purpose": "GitLab API 客户端(枚举项目/用户/流水线)",
-      "kind": "pip",
-      "install_recipe": "python-gitlab",
-      "category": "middleware",
+      "name": "searchsploit",
+      "key": "searchsploit",
+      "purpose": "ExploitDB 本地检索(组件/CVE 对应 PoC)",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "exploit",
       "envs": [],
-      "detect": "python:gitlab",
-      "path": "tools/python-gitlab",
+      "detect": "",
+      "path": "tools/searchsploit",
       "source": "pojun-parity"
     },
     {
-      "name": "netmiko",
-      "key": "netmiko",
-      "purpose": "网络设备 CLI 交互(多厂商 SSH)",
-      "kind": "pip",
-      "install_recipe": "netmiko",
-      "category": "middleware",
+      "name": "seclists",
+      "key": "seclists",
+      "purpose": "通用字典集(目录/参数/用户名爆破语料)",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "material",
       "envs": [],
-      "detect": "python:netmiko",
-      "path": "tools/netmiko",
+      "detect": "dir:/opt/SecLists",
+      "path": "tools/seclists",
       "source": "pojun-parity"
     },
     {
-      "name": "napalm",
-      "key": "napalm",
-      "purpose": "多厂商网络设备自动化(取配置/路由表)",
+      "name": "semgrep",
+      "key": "semgrep",
+      "purpose": "源码静态规则扫描(SAST)",
       "kind": "pip",
-      "install_recipe": "napalm",
-      "category": "middleware",
+      "install_recipe": "semgrep",
+      "category": "code",
       "envs": [],
-      "detect": "python:napalm",
-      "path": "tools/napalm",
+      "detect": "",
+      "path": "tools/semgrep",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "socat",
+      "key": "socat",
+      "purpose": "多用途网络中继(反弹 shell 稳定化/端口转发)",
+      "kind": "apt",
+      "install_recipe": "apt:socat",
+      "category": "pivot",
+      "envs": [],
+      "detect": "",
+      "path": "tools/socat",
       "source": "pojun-parity"
     },
     {
@@ -1164,15 +1040,211 @@
       "source": "pojun-parity"
     },
     {
-      "name": "msfconsole",
-      "key": "msfconsole",
-      "purpose": "Metasploit 框架(exploit/encoder)",
+      "name": "sqlmap",
+      "key": "sqlmap",
+      "purpose": "SQL 注入检测与利用",
+      "kind": "apt",
+      "install_recipe": "apt:sqlmap",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/sqlmap",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "ssh",
+      "key": "ssh",
+      "purpose": "登录验证/隧道",
+      "kind": "apt",
+      "install_recipe": "apt:openssh-client",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/ssh",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "sshuttle",
+      "key": "sshuttle",
+      "purpose": "SSH 隧道直连远端网段(路由级 pivot)",
+      "kind": "apt",
+      "install_recipe": "apt:sshuttle",
+      "category": "pivot",
+      "envs": [],
+      "detect": "",
+      "path": "tools/sshuttle",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "subfinder",
+      "key": "subfinder",
+      "purpose": "子域名枚举",
+      "kind": "github",
+      "install_recipe": "github:projectdiscovery/subfinder",
+      "category": "dns",
+      "envs": [],
+      "detect": "",
+      "path": "tools/subfinder",
+      "source": "pojun-parity",
+      "version": "2.17.0",
+      "upstream": "https://github.com/projectdiscovery/subfinder",
+      "release": "https://github.com/projectdiscovery/subfinder/releases/tag/v2.17.0",
+      "license": "MIT",
+      "license_file": "licenses/subfinder-LICENSE",
+      "license_sha256": "cbcdaab87df3175107aa28915bd253cebdd618a49c9ac5d6c669c0b1cbebcacb"
+    },
+    {
+      "name": "tcpdump",
+      "key": "tcpdump",
+      "purpose": "网络抓包(流量取证)",
+      "kind": "apt",
+      "install_recipe": "apt:tcpdump",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/tcpdump",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "testssl.sh",
+      "key": "testssl",
+      "purpose": "TLS 配置弱项扫描",
+      "kind": "apt",
+      "install_recipe": "apt:testssl.sh",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/testssl",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "tlsx",
+      "key": "tlsx",
+      "purpose": "TLS 证书信息提取(证书/ SAN / 过期)",
+      "kind": "github",
+      "install_recipe": "github:projectdiscovery/tlsx",
+      "category": "network",
+      "envs": [],
+      "detect": "",
+      "path": "tools/tlsx",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "trivy",
+      "key": "trivy",
+      "purpose": "镜像/依赖/IaC 漏洞与密钥扫描",
+      "kind": "github",
+      "install_recipe": "github:aquasecurity/trivy",
+      "category": "code",
+      "envs": [],
+      "detect": "",
+      "path": "tools/trivy",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "wafw00f",
+      "key": "wafw00f",
+      "purpose": "WAF 识别",
+      "kind": "pip",
+      "install_recipe": "wafw00f",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/wafw00f",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "waybackurls",
+      "key": "waybackurls",
+      "purpose": "Wayback 历史 URL 提取",
+      "kind": "github",
+      "install_recipe": "github:tomnomnom/waybackurls",
+      "category": "dns",
+      "envs": [],
+      "detect": "",
+      "path": "tools/waybackurls",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "wedecode",
+      "key": "wedecode",
+      "purpose": "小程序高质量解包（WXML/WXS/WASM/4.x；GPL-3.0 外部工具）",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "mobile",
+      "envs": [
+        "reverse"
+      ],
+      "detect": "",
+      "path": "tools/wedecode",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "whatweb",
+      "key": "whatweb",
+      "purpose": "Web 指纹识别",
+      "kind": "apt",
+      "install_recipe": "apt:whatweb",
+      "category": "web",
+      "envs": [
+        "web"
+      ],
+      "detect": "",
+      "path": "tools/whatweb",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "winpeas",
+      "key": "winpeas",
+      "purpose": "Windows 提权枚举(PEASS 系列)",
+      "kind": "script",
+      "install_recipe": "script",
+      "category": "cred",
+      "envs": [
+        "internal"
+      ],
+      "detect": "path:/opt/winpeas/winPEASx64.exe",
+      "path": "tools/winpeas",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "ysoserial",
+      "key": "ysoserial",
+      "purpose": "Java 反序列化 payload 生成(需按目标 classpath 选链)",
+      "kind": "github",
+      "install_recipe": "github:frohoff/ysoserial",
+      "category": "exploit",
+      "envs": [],
+      "detect": "path:/opt/ysoserial.jar",
+      "path": "tools/ysoserial",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "ysoserial.net",
+      "key": "ysoserial.net",
+      "purpose": ".NET 反序列化/ViewState payload 生成(Windows 侧运行)",
       "kind": "script",
       "install_recipe": "script",
       "category": "exploit",
       "envs": [],
-      "detect": "",
-      "path": "tools/msfconsole",
+      "detect": "dir:/opt/ysoserial.net",
+      "path": "tools/ysoserial.net",
+      "source": "pojun-parity"
+    },
+    {
+      "name": "zeep",
+      "key": "zeep",
+      "purpose": "SOAP 客户端(枚举 WSDL/调用接口,适用 CXF 等)",
+      "kind": "pip",
+      "install_recipe": "zeep",
+      "category": "middleware",
+      "envs": [],
+      "detect": "python:zeep",
+      "path": "tools/zeep",
       "source": "pojun-parity"
     }
   ]

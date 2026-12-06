@@ -14,8 +14,8 @@
 
 ## 新增一个工具（二进制）
 
-1. 在 `packaging/tools-lock.json` 增加条目：`name/version/upstream/release/assets{platform:{url,sha256,format,member}}/license/license_file`。
-2. 把许可证放 `licenses/<name>-LICENSE`，回填 `license_sha256`。
+1. 在 `packaging/catalog-lock.json` 增加条目：`name/purpose/kind/install_recipe/category/version/upstream/license`（`install_recipe` 形如 `apt:nmap`、`github:owner/repo`、`script`）。
+2. 需要许可证归档时放 `licenses/<name>-LICENSE` 并在条目里记 `license_file`。
 3. `python -m unittest discover -s scripts -p 'test_*.py' -v` → 提交（清单即发布物，无构建产物）。
 
 ## 新增一个 Skill

@@ -29,7 +29,7 @@ jobs:
           import json, pathlib, sys
           root = pathlib.Path('.')
           ok = True
-          for name in ('catalog-lock.json', 'mcp-lock.json', 'skills-lock.json', 'tools-lock.json', 'sources.json'):
+          for name in ('catalog-lock.json', 'mcp-lock.json', 'skills-lock.json', 'sources.json'):
               p = root / 'packaging' / name
               if not p.exists():
                   print('missing', p); ok = False; continue
