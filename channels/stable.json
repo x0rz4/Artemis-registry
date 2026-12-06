@@ -1,23 +1,12 @@
 {
   "release": "v1.2.0",
-  "tools": {
-    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/tools.json",
-    "sha256": "891981cbbeda06322f003254f9cc8a5a86a2f404e389badddb14e244f0da0565"
-  },
-  "skills": {
-    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/skills.json",
-    "sha256": "1156bbc30782be82e0f499981c57643f757d4375a05761388819b104ddd952c3"
+  "catalog": {
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/catalog-lock.json"
   },
   "mcp": {
-    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/mcp.json",
-    "sha256": "136b732488833fb8fb603f43202dc26e0d63293b51a35ec5450dd4d87115a28c"
-  },
-  "catalog": {
-    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/catalog.json",
-    "sha256": "27734854d5ae2a9f7b3e37c4cb64d9db6a066102cee9bae03b2cb0a94aebb9e9"
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/mcp-lock.json"
   },
   "sources": {
-    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/sources.json",
-    "sha256": "6618f817006c9a58cf695abf12d234f4dca1b2863ecb3f59f05c4f85e7eda2ce"
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/sources.json"
   }
 }

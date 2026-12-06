@@ -27,8 +27,9 @@ Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写
 | `mcp-lock.json` | `mcp.json` | MCP 服务器**配置**（stdio/http/sse；不含可执行体） |
 | `sources.json` | `sources.json` | **社区索引**：本仓跟踪并入的第三方 / 社区来源清单（见下） |
 
-`build_registry.py` 依据上述锁文件产出各 catalog + 稳定索引 `channels/stable.json`，并把
-`tools/skills/mcp/sources` 的 `{url,sha256}` 写入索引。已发布版本的清单摘要不可变化。
+**清单即发布物**：`packaging/*.json` 直接提交在仓库里，客户端从
+`raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/` 读取。**不构建 dist、不打 Release、
+不做预打包分发**（与破军一致：程序内嵌安装配方，远端只给清单）。
 
 ## 社区索引（packaging/sources.json）
 
@@ -53,10 +54,8 @@ Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写
 
 ## 发布
 
-1. 修改锁文件 / 收录来源中的明确版本、上游 URL、SHA-256、许可证与更新内容，禁止使用上游 latest。
-2. `python -m unittest discover -s scripts -p 'test_*.py' -v`。
-3. 提交源码，创建并推送语义版本 tag，例如 `v1.1.0`。
-4. Actions 打包 ZIP（含 MCP 配置清单与社区来源清单），检查两种架构，只运行帮助/版本命令；全部通过后
-   上传草稿 Release，重新下载比对所有资产，再公开 Release，最后提交 `channels/stable.json`。
+1. 直接修改 `packaging/*.json` 清单（新增工具/Skill/MCP/来源）。
+2. `python -m unittest discover -s scripts -p 'test_*.py' -v` 与清单校验。
+3. 提交；打 tag（如 `v1.2.0`）时 CI 只把 `channels/stable.json` 的 `release` 前移，不产出任何构建物。
 
-已存在的 Release 拒绝覆盖，失败不推进稳定索引。回退稳定渠道见发布脚本说明。
+清单改动即生效（客户端按 raw 拉取）；不需要 Release 资产。

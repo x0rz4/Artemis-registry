@@ -16,7 +16,7 @@
 
 1. 在 `packaging/tools-lock.json` 增加条目：`name/version/upstream/release/assets{platform:{url,sha256,format,member}}/license/license_file`。
 2. 把许可证放 `licenses/<name>-LICENSE`，回填 `license_sha256`。
-3. `python -m unittest discover -s scripts -p 'test_*.py' -v` → 提交 → 打 tag 由 CI 打包发布。
+3. `python -m unittest discover -s scripts -p 'test_*.py' -v` → 提交（清单即发布物，无构建产物）。
 
 ## 新增一个 Skill
 
