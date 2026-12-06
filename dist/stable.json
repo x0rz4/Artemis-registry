@@ -1,0 +1,19 @@
+{
+  "release": "v1.1.0",
+  "tools": {
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/tools.json",
+    "sha256": "a8d731889d7bf6d6a2b6dd49c3d86fce2792f3fe0c39ae8784bc0a1d12164dfb"
+  },
+  "skills": {
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/skills.json",
+    "sha256": "a9bc31629ba6d2b5d42830948acc4f0d259b7947817df031c14fa14cc5ea5eed"
+  },
+  "mcp": {
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/mcp.json",
+    "sha256": "039f58bf09e63a37889634bd02e7113676f60687f653935b53b99c147185141b"
+  },
+  "sources": {
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/dist/sources.json",
+    "sha256": "6618f817006c9a58cf695abf12d234f4dca1b2863ecb3f59f05c4f85e7eda2ce"
+  }
+}
