@@ -2,6 +2,22 @@
   "version": 1,
   "skills": [
     {
+      "name": "active-directory-attack",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "目标存在 Windows 域环境、拿到域账号或内网 SMB/WinRM 可达时调用——域枚举、Kerberoast/AS-REP、委派、ADCS、DCSync、BloodHound 路径与 Exchange 攻击面。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "ai-llm-app-attack",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "目标包含 AI/LLM 应用（聊天机器人、RAG 知识库、Agent 平台、模型 API）时调用——提示注入、工具滥用、RAG 投毒、系统提示泄露、越权调用与成本攻击的验证路径。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
       "name": "api-recon",
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
@@ -10,51 +26,83 @@
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
     {
-      "name": "playwright-cli",
-      "version": "1.0.0",
-      "license": "Apache-2.0",
-      "description": "Playwright 浏览器自动化",
-      "changes": "首批独立发布。",
-      "license_sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
-    },
-    {
-      "name": "scopesentry",
+      "name": "api-security-testing",
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
-      "description": "ScopeSentry MCP 管理指南",
-      "changes": "首批独立发布。修复 SKILL.md 元数据格式。",
+      "description": "已有接口清单/流量/前端 JS 里的 API 时做接口安全测试调用——契约提取(api_contract)、双身份对照(auth_request)、响应差分(diff_responses)、越权/未授权/参数污染的验证路径。当意图涉及「测接口/越权/未授权访问/API」时使用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
     {
-      "name": "httpx",
+      "name": "apk-reverse",
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
-      "description": "HTTP 探活、标题与技术识别并解释 JSONL 结果",
-      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "description": "Android APK 逆向。当目标只给了一个 APK/安装包，或需要分析 APP 的接口、签名算法、硬编码密钥、风控/证书校验/root 检测，以及重打包、Frida 动态 Hook、.so 分流时使用。覆盖 jadx/apktool/aapt/adb/frida/objection 的完整静态+动态链路；无真机时给出静态+流量模拟的替代路径。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
     {
-      "name": "naabu",
+      "name": "attack-surface-recon",
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
-      "description": "主机与端口扫描输入准备、权限依赖与结果交接",
-      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "description": "任务开局或进入新资产域时做外部攻击面侦察时调用——备案/证书/whois/ASN 归属核实、子域与端口枚举、指纹与敏感文件发现、资产入库与覆盖规划。当意图涉及「侦察/资产发现/子域/指纹/扫端口」时使用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
     {
-      "name": "subfinder",
+      "name": "binary-mobile-reversing",
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
-      "description": "子域发现、数据源配置、去重与范围过滤",
-      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "description": "目标有 APP(APK/IPA)、桌面客户端或需要逆向二进制找接口/密钥/漏洞时调用——静态分析、Jadx/apktool、移动端常见漏洞（硬编码密钥、导出组件、证书校验绕过、WebView），以及从逆向结果回到服务端测试的路径。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
     {
-      "name": "katana",
+      "name": "blackgray-hunting",
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
-      "description": "爬取范围、深度与 URL/接口结果解释",
-      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "description": "黑灰产基础设施打击与取证：博彩/诈骗/接码/跑分/四方支付/群控/发卡/站群/马甲包的目标识别、取证固证、资金链路与关联分析；按索引打开 references/。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "business-fraud-testing",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "黑灰产业务欺诈与平台滥用测试方法论。当需要验证注册/营销/交易/退款/评价/KYC 等业务能否被批量账号、设备/IP 轮换、AI 伪造材料或规则套利滥用时调用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "cloud-attack-methods",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "目标使用云服务/容器/K8s，或拿到云凭据(AK/SK/Token)、发现 SSRF 与元数据服务时调用——云元数据利用、STS/IAM 提权、对象存储、K8s 逃逸、CI/CD 凭据链。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "cloud-k8s-hunting",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "K8s/容器面快速入口：发现 6443/10250/2375/2379 或拿到容器壳时，按本页枚举控制面/节点面；云元数据、凭据、逃逸全链见 cloud-attack-methods。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "cn-oa-hunting",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "国产 OA/ERP/报表专项（致远、泛微、通达、蓝凌、若依、JeecgBoot、用友、金蝶、帆软、深信服、海康/大华）。当指纹命中这些产品、要判断未授权/上传/反序列化面时调用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "component-vuln-intel",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "拿到组件指纹或版本号、要判断是否存在已知 CVE、找 PoC 或决定是否值得打时调用——平台内置漏洞情报（search_vulns/get_vuln/get_poc/scan_with_nuclei）的标准用法与版本区间判定、误报规避。当意图涉及「已知漏洞/CVE/版本匹配/PoC」时使用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
     {
@@ -62,14 +110,6 @@
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
       "description": "字典输入、匹配与过滤、结果噪声处理",
-      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
-      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
-    },
-    {
-      "name": "nuclei",
-      "version": "1.0.0",
-      "license": "AGPL-3.0-only",
-      "description": "模板选择与版本、结果证据与错误分类",
       "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
@@ -82,11 +122,227 @@
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     },
     {
+      "name": "httpx",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "HTTP 探活、标题与技术识别并解释 JSONL 结果",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "java-middleware-hunting",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Java 中间件/框架专项（Shiro/Fastjson/Log4j/Spring/Nacos/WebLogic/Jenkins/Confluence）。当指纹显示 Java 栈、要判断组件 CVE、找反序列化/Actuator 面或决定先打哪条链时调用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "katana",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "爬取范围、深度与 URL/接口结果解释",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
       "name": "kscan",
       "version": "1.0.0",
       "license": "AGPL-3.0-only",
       "description": "端口与指纹识别、输出解释与架构限制",
       "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "mini-program",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "微信小程序渗透：wxapkg 解密解包、接口/密钥/云环境提取、登录态与越权、云开发、支付与开放能力、证据与报告",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "naabu",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "主机与端口扫描输入准备、权限依赖与结果交接",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "network-service-enumeration",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "端口/内网主机出现后逐服务枚举时调用——FTP/SSH/SMB/LDAP/Kerberos/MSSQL/MySQL/Redis/Mongo/ES/Docker/K8s/RDP/WinRM 的指纹、匿名/默认凭据与可读面判据。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "nuclei",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "模板选择与版本、结果证据与错误分类",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "payment-security",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "支付系统安全验证方法论：订单越权、金额一致性、回调签名、幂等/重放、状态机、退款与并发。生产做只读观察，改价/伪造回调/并发扣款放测试商户或沙箱。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "pentest-output-standards",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "撰写漏洞报告、整理任务总结、准备提交 SRC/CNVD/客户时调用——报告结构、全量证据附录、复现步骤、不脱敏要求、定级口径与 SRC 验收标准。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "pentest-verification",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "准备 record_fact / report_finding / 升级严重性之前调用——全量危害验证铁律：从“漏洞存在”推进到“可核验影响”，覆盖读/写/权限/数据量/不脱敏证据；任何要落库的结论都先过一遍这份清单。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "playwright-cli",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "description": "Playwright 浏览器自动化",
+      "changes": "首批独立发布。",
+      "license_sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    },
+    {
+      "name": "rea-app-behavior-analysis",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "需要观察目标 App 的运行时行为时使用——进程/文件/网络/调用行为、动态 Hook 与插桩、Android/iOS App 运行观察、Electron/浏览器 JS 运行行为、桌面端进程行为，以及「静态结论」与「运行事实」的对照验证。覆盖 frida/objection 动态插桩、流量捕获（平台 traffic/mitmproxy）、进程与系统调用观察（strace/gdb）、浏览器与 Ele",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "rea-binary-reversing",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "目标涉及原生二进制、固件或打包产物的二进制逆向时使用——ELF/PE/Mach-O/.so/.dylib、UEFI 固件与 ESP 镜像、Go/Rust/.NET NativeAOT 二进制、PyInstaller/Bun/Deno 打包可执行、内核模块、崩溃转储、PE 证书/导入表/覆盖层等格式感知解析。覆盖「先按格式路由、再静态拆解」的完整链路：样本固定、格式识别、加固检查、符号/字符串/元数",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "rea-vuln-verification",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "逆向或分析拿到「结论」后，把它推进成「可复算/可复现的最小验证」时使用——签名算法复算、硬编码密钥实际调用、逆向出的接口实际打一遍、可疑路径（溢出/校验绕过/加密弱点）的最小 PoC、两个版本/两个样本的行为差异验证，以及证据链收口（观察/推断/未知三分、对照记录）。与 pentest-verification 分工：pentest-verification 是落库前的影响阶梯自检，本技能是逆向→",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "redteam-ops",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "拿到初始访问或一个可用凭据后做后渗透时调用——提权、凭据收集、横向移动、域内专项、隧道与数据获取，以及每一步的证据与边界纪律。当 worker 意图涉及「后渗透/提权/横移/域/内网」时使用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "redteam-opsec",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "需要控制行动痕迹与噪声（授权红队演练、蓝队对抗、避免触发封禁/WAF/EDR 时）调用——身份与基础设施隔离、流量节奏、日志与痕迹纪律。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "scopesentry",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "ScopeSentry MCP 管理指南",
+      "changes": "首批独立发布。修复 SKILL.md 元数据格式。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "smart-contract-audit",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "目标含 Solidity/智能合约、Web3 DApp、链上资产相关系统时调用——常见合约漏洞（重入/预言机/权限/签名）、审计工具(slither/mythril)、链上验证与影响判定。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "source-code-hunting",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "拿到目标源码/仓库（白盒或泄露源码）做代码审计时调用——危险 sink 定位、框架模式识别、git 历史挖掘、依赖 CVE、semgrep/gitleaks 用法与从代码到可利用性的验证路径。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "src-acceptance",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "提交 SRC/客户验收前调用——按接收方视角检查漏洞是否“证据完整、危害可验证、未脱敏、可复现”，列出会被退回的缺口并给出补齐动作。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "src-hunting",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "SRC 漏洞挖掘方法论库（MCP/知识库增强）。当任务涉及 SRC/众测、挖某集团/品牌/域名、找漏洞、越权/注入/逻辑漏洞、JS 逆向找接口、WAF 绕过、写漏洞报告、白盒审计时调用；也适用于「帮我测一下这个站」「这个平台有没有漏洞」。加载后按索引按需打开 references/ 与 rules/ 中的专题文件，不要通读。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "subfinder",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "子域发现、数据源配置、去重与范围过滤",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "threat-modeling",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "任务早期威胁建模方法论。当需要从资产/信任边界/攻击面/滥用场景推导测试优先级，或规划者要判断先打哪里、哪些风险值得投入时调用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "vuln-hunting",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "在授权渗透测试中做「主动漏洞挖掘」时调用——不依赖已知 CVE，从目标的实际行为里找新漏洞（越权、逻辑缺陷、竞态、资源假设错误、组合利用等）。当规划者要派一条「深挖某功能/接口的未知漏洞」类意图、或 worker 发现某处行为可疑但查不到已知 CVE 时使用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "web-attack-methods",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "对 Web 应用做注入、认证绕过、服务端与前端漏洞测试时调用——SQLi/命令注入/SSTI/XXE/SSRF/XSS/文件上传/LFI/反序列化/JWT/OAuth/SAML/NoSQL 的验证手法与绕过清单。当意图涉及「测注入/测越权/绕认证/传 shell/读文件」时使用。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "wireless-hardware-attack",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "目标含 WiFi/蓝牙/无线设备、IoT 或物理硬件时调用——无线侦察、WPA 攻击路径、蓝牙/BLE、固件提取与硬件接口测试的基本路径。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "zero-day-research",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "要做补丁差分、堆栈/错误分析、协议 fuzz 或从行为异常推到 0day 时调用——假设驱动的研究路径、补丁比对方法、最小复现与影响面扩大。",
+      "changes": "首批收录（来自 Pojun 自带 skill）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     }
   ]
