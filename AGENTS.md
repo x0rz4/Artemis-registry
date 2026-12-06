@@ -24,12 +24,19 @@
    + `references/` + `LICENSE`。
 2. 复制进本仓 `skills/<name>/`，在 `packaging/skills-lock.json` 登记 `name/version/license/license_sha256/description/changes`。
 3. 校验：SKILL.md frontmatter 含 `name: <name>`；`LICENSE` 的 sha256 与锁一致；树可打包。
+4. **catalog 里每个工具都要有同名 Skill**：新增工具（二进制）必须同时补 `skills/<tool>/`，否则
+   `test_catalog_tools_have_skill` 失败。工具型 Skill 按统一四段骨架写（调用准备 / 参数与示例 / 解释结果 /
+   故障与停止），并附 `references/sources.md` 记固定版本依据。
 
 ## 新增一个 MCP 服务器（配置）
 
 1. 在 `packaging/mcp-lock.json` 增加 `{id,name,title,transport,command,args,url,env,requires}`。
 2. stdio 用 `command`+`args`；http/sse 用 `url`；`env` 给占位（密钥由用户本地填）。
 3. 客户端按 name 幂等登记、默认禁用、保留用户 env；不含可执行体。
+4. **不得与 Artemis 内置常用预设重名**（playwright / chrome-devtools / burp / fetch /
+   sequential-thinking / memory / filesystem / context7 / fofa / hexstrike / quake / censys / zoomeye，
+   见客户端 `web/src/components/mcp-presets.tsx`）：索引只发布系统未内置的补充项，
+   `test_mcp_does_not_duplicate_builtin_presets` 会拦下重复登记。
 
 ## 登记一个社区来源
 

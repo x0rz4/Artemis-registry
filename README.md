@@ -27,6 +27,32 @@ Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写
 | `mcp-lock.json` | `mcp.json` | MCP 服务器**配置**（stdio/http/sse；不含可执行体） |
 | `sources.json` | `sources.json` | **社区索引**：本仓跟踪并入的第三方 / 社区来源清单（见下） |
 
+### Skill 覆盖约束
+
+**`catalog-lock.json` 里每个工具都必须在 `skills-lock.json` 有同名 Skill**，反之 `skills/` 目录与锁文件必须
+一一对应。`scripts/test_registry.py` 会校验这条不变量（覆盖、目录/锁一致、frontmatter 的 `name`/`description`、
+`LICENSE` 的 SHA-256 与锁一致、`references/` 链接可解析），所以新增工具时同时补 Skill，否则 CI 直接失败。
+
+工具型 Skill 沿用统一骨架，写新的一篇时照此对齐：
+
+1. frontmatter：`name`（与目录名一致）、一句话 `description`（说清用途与边界）、`license`；
+2. 正文固定四段：**调用准备**（前置依赖与参数边界，链到 `references/artemis.md`）→ **参数与示例**（表格给取舍理由 + 一段可替换的 CLI 示例）→ **解释结果**（字段级解读、证据与结论的差别）→ **故障与停止**（常见错误、补试一次的上限、何时停）；
+3. `references/sources.md` 记固定版本依据（上游仓库 + 官方文档 + 核查日期）；
+4. `LICENSE` 从仓库根复制，登记 `license_sha256`。
+
+方法论型 Skill（如 `vuln-hunting`、`redteam-ops`）不套这个骨架，按自身主题组织，但同样要求 frontmatter 与许可一致。
+
+### MCP 不重复系统内置预设
+
+`mcp-lock.json` **只发布 Artemis 客户端未内置的 MCP**。客户端自带 13 条常用预设
+（`web/src/components/mcp-presets.tsx`：playwright / chrome-devtools / burp / fetch / sequential-thinking /
+memory / filesystem / context7 / fofa / hexstrike / quake / censys / zoomeye），索引若再发同名条目，
+`mcp_servers` 会多出一行同名服务器，用户看到两个「Playwright」。因此：
+
+- 索引条目 `name` 不得与上面 13 个预设重名（`test_mcp_does_not_duplicate_builtin_presets` 强制）；
+- 新增预设走客户端 `mcp-presets.tsx`，新增**补充**服务器走本仓 `mcp-lock.json`，两边不交叉；
+- 客户端同步按 `name` 幂等并集，已有条目只更新定义、保留用户已填 `env` 与启用状态。
+
 **清单即发布物**：`packaging/*.json` 直接提交在仓库里，客户端从
 `raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/` 读取。**不构建 dist、不打 Release、
 不做预打包分发**（与破军一致：程序内嵌安装配方，远端只给清单）。

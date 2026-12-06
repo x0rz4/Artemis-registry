@@ -344,6 +344,694 @@
       "description": "要做补丁差分、堆栈/错误分析、协议 fuzz 或从行为异常推到 0day 时调用——假设驱动的研究路径、补丁比对方法、最小复现与影响面扩大。",
       "changes": "首批收录（来自 Pojun 自带 skill）",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "nmap",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "端口发现、服务版本识别与 NSE 脚本选择，解析 -oA/XML 结果",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "masscan",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "大范围端口快扫的速率控制、排除项与结果交接",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "tcpdump",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "按 BPF 表达式抓包、落盘 pcap 与流量取证",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "testssl.sh",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "TLS 协议/套件/证书弱项检查与 JSON 结果分级",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "tlsx",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "批量提取证书 CN/SAN/有效期，识别过期与自签",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "openssl",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "TLS 握手核对、证书字段解析与本地加解密摘要",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "ssh",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "密钥认证、端口/动态转发与主机指纹核对",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "nc",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "TCP/UDP 连通性验证、端口探测与临时监听",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "socat",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "端口转发、字节流中继与反弹会话稳定化",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "proxychains4",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "让 TCP 工具经 SOCKS 代理链出口访问内网",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "dig",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "DNS 记录查询、委派跟踪与 AXFR 限制核对",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "dnsx",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "批量解析、记录提取与受控 DNS 爆破",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "amass",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "被动/主动子域枚举与资产关联，结果交接 dnsx",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "gau",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Wayback/CommonCrawl/OTX 历史 URL 收集与收敛",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "waybackurls",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Wayback 历史 URL 提取与接口候选整理",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "interactsh-client",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "OOB 回连域名生成与 DNS/HTTP 交互核对",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "notify",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "结果按模板推送到已配置通道，凭据留本地",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "sshuttle",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "经 SSH 跳板做路由级网段访问与 DNS 转发",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "sqlmap",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "注入点复核、level/risk 取舍与最小化取证",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "nikto",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Web 服务器配置与常见文件检查的噪声控制",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "whatweb",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Web 指纹识别、aggression 取舍与误报交叉验证",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "wafw00f",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "WAF 厂商识别与判定可信度说明",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "arjun",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "隐藏查询参数与 body 参数枚举",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "dalfox",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "XSS 反射/DOM/盲打验证与 payload 迭代",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "gobuster",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "目录/DNS/vhost 爆破的过滤与软 404 处理",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "feroxbuster",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "递归目录发现、通配过滤与速率自适应",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "jwt_tool",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "JWT 解码、alg 混淆/kid 注入与弱密钥验证",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "curl",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "精确构造请求、保存原始证据与差异对比",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "seclists",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "字典语料选择、规模控制与可复现记录",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "hydra",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "在线口令验证的模块配置与锁定风险控制",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "hashcat",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "按哈希类型选模式、规则扩展与 potfile 解读",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "john",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "格式转换、字典/掩码攻击与 pot 结果核对",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "kerbrute",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Kerberos 用户枚举与受控口令喷洒",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "certipy",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "AD CS 模板枚举、ESC 类验证与证书申请",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "bloodhound-python",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "AD 关系采集、导入与关键路径解读",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "ldapdomaindump",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "域内用户/组/策略批量导出与检索",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "adidnsdump",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "ADIDNS 区域记录枚举与隐藏记录读取",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "responder",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "名称解析投毒观察、凭据捕获与影响控制",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "netexec",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "SMB/WinRM 凭据验证、共享枚举与权限分级",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "impacket",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "SMB/NTLM 执行、票据与 secretsdump 定向提取",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "msfconsole",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "模块检索、选项核对、check 与会话管理",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "searchsploit",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "ExploitDB 本地检索与 PoC 依赖阅读",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "ysoserial",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "按 classpath 选链生成 Java 反序列化 payload",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "ysoserial.net",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": ".NET 反序列化/ViewState payload 生成",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "pwntools",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "交互脚本、偏移定位与 ROP 链构造",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "linpeas",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Linux 提权面枚举与可写路径/SUID 复核",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "winpeas",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Windows 提权面枚举与服务/权限证据整理",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "pspy",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "无特权进程与定时任务监视，发现权限保持点",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "evil-winrm",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "WinRM 交互会话、文件传输与脚本加载",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "chisel",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "HTTP 隧道建立、SOCKS/端口转发与指纹校验",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "ligolo-ng",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "TUN 反向代理、路由注入与多网段直达",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "kubectl",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "资源枚举、auth can-i 权限探测与 Secret 读取",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "kube-hunter",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "K8s 攻击面探测、被动/主动模式取舍",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "adb",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "设备直连、日志抓取、文件拉取与端口转发",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "aapt",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "APK manifest/权限/导出组件解析",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "apktool",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "APK 解包、smali 修改与重打包签名",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "jadx",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "APK/DEX 反编译、全文检索与失败回退 smali",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "frida",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "动态 Hook 脚本编写、pinning 绕过验证",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "objection",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "一键绕过 pinning/root 检测与组件探查",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "killwxapkg",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "微信小程序解包、分包合并与接口提取",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "wedecode",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "小程序高质量解包（WXML/WXS/WASM/4.x）",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "java",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "JVM 运行时、keytool 生成密钥与 APK/JAR 签名",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "trivy",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "镜像/依赖/IaC 漏洞与密钥扫描分级",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "semgrep",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "规则集取舍、SAST 命中与数据流复核",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "gitleaks",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "仓库历史硬编码密钥扫描与脱敏报告",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "awscli",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "凭据身份确认与只读资源枚举、权限边界记录",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "python-gitlab",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "GitLab 项目/流水线枚举与令牌权限判断",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "splunk-sdk",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Splunk 检索、索引枚举与时间窗控制",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "zeep",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "WSDL 解析、SOAP 操作枚举与调用验证",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "napalm",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "多厂商设备配置/接口/路由读取与审计",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "netmiko",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "设备 CLI 交互、命令收窄与批量巡检",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "pymysql",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "MySQL 版本/权限验证与限量取样",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "pymongo",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "MongoDB 未授权验证、库表枚举与取样",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "redis-py",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Redis 键空间游标枚举与危险配置核对",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "imagemagick",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "证据图片裁剪/拼接/水印/脱敏与元数据清理",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "poppler",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "PDF 渲染为图片、页范围控制与文本提取",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "libreoffice",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Office 文档无头转 PDF 与版式抽查",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "python3",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "虚拟环境、依赖锁定与自定义 PoC 编排",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "nodejs",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Node 版本核对与 npx 钉版本执行",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "psycopg2-binary",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "PostgreSQL 身份/版本验证与结构枚举",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "pika",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "RabbitMQ 队列深度查询与单条取样",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "amqpstorm",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "RabbitMQ 管理 API 拓扑/连接枚举",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "gmqtt",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "MQTT 连接、主题订阅取样与越权判断",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "paho-mqtt",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "MQTT 探测脚本（v3.1.1/v5）与回调 API 适配",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "confluent-kafka",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "Kafka topic/分区枚举与不提交偏移取样",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "kombu",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "多协议消息队列声明查询与语义差异比对",
+      "changes": "补齐 catalog 工具覆盖：新增工具使用指导（参数取舍、结果解读、故障停止）。",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     }
   ]
 }

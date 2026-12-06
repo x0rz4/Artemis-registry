@@ -1,7 +1,7 @@
 ---
 name: mini-program
 description: 微信小程序渗透：wxapkg 解密解包、接口/密钥/云环境提取、登录态与越权、云开发、支付与开放能力、证据与报告
-license: MIT
+license: AGPL-3.0-only
 when_to_use: 用户上传 .wxapkg/.zip 或提到微信小程序/AppID/小程序码，要求做安全测试、代码审计、接口挖掘或越权验证
 tags:
   cwe: [CWE-306, CWE-639, CWE-798, CWE-862]

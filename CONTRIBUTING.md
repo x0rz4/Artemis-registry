@@ -19,13 +19,20 @@
 ## 我要加一个 MCP 服务器
 
 - 在 `packaging/mcp-lock.json` 加配置条目（stdio/http/sse + env 占位），无二进制。
+- `id` 与 `name` 保持一致、`title`/`requires` 必填（说明依赖与凭据由谁填）。
+- **不要重复系统内置的 13 条常用预设**（playwright / chrome-devtools / burp / fetch /
+  sequential-thinking / memory / filesystem / context7 / fofa / hexstrike / quake / censys / zoomeye）。
+  预设归客户端 `web/src/components/mcp-presets.tsx`，本仓只发补充项。
 
 ## 提交前自检
 
 ```bash
 python -m unittest discover -s scripts -p 'test_*.py' -v
-python scripts/build_registry.py --release v0.0.0 --output /tmp/reg-dist  # 本地试打包
 ```
+
+校验覆盖：catalog 工具 ↔ Skill 一一对应、`skills/` 目录与 `skills-lock.json` 一致、SKILL.md frontmatter
+（`name`/`description`/`license`）、`LICENSE` 的 SHA-256、`references/` 链接可解析、MCP 条目字段完整且不与
+内置预设重名。
 
 ## 边界
 
