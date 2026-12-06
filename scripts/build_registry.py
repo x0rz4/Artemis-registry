@@ -132,6 +132,10 @@ def build(release, out, installed_cache=None):
                 "requires": it.get("requires", ""),
                 "assets": [],  # 配置型，无二进制
             })
+    # 社区索引来源清单：原样随发布分发（客户端可见有哪些并入来源），不含可执行体。
+    sources_path = ROOT / "packaging/sources.json"
+    if sources_path.exists():
+        catalogs["sources"] = json.loads(sources_path.read_text(encoding="utf-8"))
     index = {"release": release}
     for kind, catalog in catalogs.items():
         filename = kind + ".json"

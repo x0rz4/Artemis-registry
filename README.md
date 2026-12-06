@@ -1,32 +1,62 @@
-# Artemis Registry
+# Artemis Registry — 唯一功能发布仓
 
-Artemis 官方工具与 Skill 更新源，独立于主程序发布。客户端读取公开稳定索引，自动检查、手动选择更新，不需要 GitHub Token。
+Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写**的内容打包发布，**同时**跟踪并并入
+**社区索引**（第三方 / 社区贡献来源）。客户端读取公开稳定索引 `channels/stable.json`，自动检查、
+手动选择更新，不需要 GitHub Token。
 
-工具版本、下载摘要、架构、上游地址和许可证锁定在 `packaging/tools-lock.json`。首批 linux/amd64 八个工具；linux/arm64 七个（kscan 无该架构）。Skill 源码和版本分别位于 `skills/`、`packaging/skills-lock.json`。
+> 共识知识库（渗透方法论 / 工具用法 / 处置经验）由**独立仓** [Artemis-knowledge](https://github.com/x0rz4/Artemis-knowledge)
+> 发布，不并入本仓清单。本仓只发布**工程制品**：工具二进制包、Skill 包、MCP 服务器配置。
 
-MCP 服务器作为【配置】清单一并分发（`packaging/mcp-lock.json` → Release 的 `mcp.json`，稳定索引新增可选 `mcp` 引用）；客户端按 name 幂等登记、默认禁用、保留用户 env，不绕过健康检查与按 Agent 授权可见。MCP 只分发定义，不含可执行体。
+## 职责边界（三仓分工）
 
-社区共识知识库（渗透方法论/工具用法/处置经验）由独立仓库 [Artemis-knowledge](https://github.com/x0rz4/Artemis-knowledge) 发布，客户端从它自己的 `channels/stable.json` 的 `consensus` 引用读取，不并入本仓 tools/skills/mcp 清单。
+| 仓库 | 角色 | 谁维护内容 | 客户端入口 |
+| --- | --- | --- | --- |
+| **Artemis-registry**（本仓） | **唯一发布仓**：工具 + Skill + MCP（自编 + 社区索引） | 自己写 + 定期并入社区索引与 `Artemis-tools-skill` 收件箱 | `channels/stable.json` 的 `tools` / `skills` / `mcp` |
+| **Artemis-tools-skill** | **收件箱 / 投稿汇总**：接收 Artemis 等 Agent 总结产出的工具用法与 Skill 素材 | Agent / 社区提交（PR） | 不直接被客户端读取；由本仓拉取并入后分发 |
+| **Artemis-knowledge** | **社区共识知识库**（方法论 / 技巧 / 处置经验） | 人工审核的纯知识内容 | 自身 `channels/stable.json` 的 `consensus` |
+
+要点：**本仓自己打包发布，不依赖 Artemis-tools-skill 打包后分发**。tools-skill 只是上游素材汇聚，
+本仓跟踪处理并把定稿并入发布。
+
+## 清单真源（packaging/）
+
+| 文件 | 发布成 | 内容 |
+| --- | --- | --- |
+| `tools-lock.json` | `tools.json` | 工具固定版本 + 上游 URL + 每架构 SHA-256 + 许可证；产物为 ZIP |
+| `skills-lock.json` | `skills.json` | Skill 包（`skills/<name>/SKILL.md` + references + LICENSE） |
+| `mcp-lock.json` | `mcp.json` | MCP 服务器**配置**（stdio/http/sse；不含可执行体） |
+| `sources.json` | `sources.json` | **社区索引**：本仓跟踪并入的第三方 / 社区来源清单（见下） |
+
+`build_registry.py` 依据上述锁文件产出各 catalog + 稳定索引 `channels/stable.json`，并把
+`tools/skills/mcp/sources` 的 `{url,sha256}` 写入索引。已发布版本的清单摘要不可变化。
+
+## 社区索引（packaging/sources.json）
+
+本仓不仅发布自己写的内容，也**跟踪社区来源**：`sources.json` 登记可并入的第三方源（github/http 清单），
+每个源给出定位（repo/path 或 url）、许可、启用状态与最近并入记录。流程：
+
+1. 在 `sources.json` 增加/更新一条来源（指向其 `tools.json`/`skills.json` 清单或 GitHub 仓）；
+2. `build_registry.py` 拉取、校验摘要、把条目并入本仓 `tools.json`/`skills.json`（同名以本仓锁定为准）；
+3. 随下个 Release 一起发布——客户端只认本仓一个稳定索引，无需直连各社区源。
+
+这样既有「自编内容」，又能「汇聚社区索引」，符合破军式「一个目录统管 + 多来源并入」的组织方式。
+
+## 从 Artemis-tools-skill 收件箱并入
+
+`Artemis-tools-skill` 收 Agent 产出的工具用法 / Skill 素材。并入步骤：
+
+1. 从 tools-skill 取定稿的 `skills/<name>/`（含 `SKILL.md` frontmatter 与 `LICENSE`）；
+2. 复制进本仓 `skills/<name>/`，在 `skills-lock.json` 登记版本与 `license_sha256`；
+3. 本仓校验（frontmatter、LICENSE、树摘要）、打包、随 Release 发布。
+
+（本仓已在 `skills-lock.json` 收录工具指导；新增素材沿用同一登记流程。）
 
 ## 发布
 
-1. 修改锁文件中的明确版本、上游 URL、SHA-256、许可证与更新内容，禁止使用上游 latest。
+1. 修改锁文件 / 收录来源中的明确版本、上游 URL、SHA-256、许可证与更新内容，禁止使用上游 latest。
 2. `python -m unittest discover -s scripts -p 'test_*.py' -v`。
-3. 提交源码，创建新的语义版本标签，例如 `v1.0.1`，推送标签。
-4. Actions 打包 ZIP，检查两种架构，并只运行帮助或版本命令。全部通过后上传草稿 Release，重新下载比对所有资产，再公开 Release，最后提交 `channels/stable.json`。
+3. 提交源码，创建并推送语义版本 tag，例如 `v1.1.0`。
+4. Actions 打包 ZIP（含 MCP 配置清单与社区来源清单），检查两种架构，只运行帮助/版本命令；全部通过后
+   上传草稿 Release，重新下载比对所有资产，再公开 Release，最后提交 `channels/stable.json`。
 
-已存在的 Release 拒绝覆盖，失败不会推进稳定索引。未完成草稿也需要明确处理后用新版本发布。回退稳定渠道可将旧 Release 附带的 `stable.json` 作为 `channels/stable.json` 提交；客户端仍由用户确认更新，不会删除本地条目。
-
-本地打包：`python scripts/build_registry.py --release v1.0.1 --output dist`。输出目录须为空。构建缓存按上游摘要命名，每次使用仍校验摘要；不执行下载的二进制。CI 运行检查使用 `--smoke linux/amd64` 或 `--smoke linux/arm64`。
-
-## 客户端协议
-
-`channels/stable.json` 包含固定 `release` 和工具、Skill 清单的 URL/SHA-256。两个清单的 `items` 包含名称、版本、描述、变更、许可证和 `assets`。每个资产包含平台、ZIP 地址、包摘要、解包内容摘要、入口文件。所有 URL 指向同一个确定的 Release。
-
-内容摘要：对每个普通文件计算 SHA-256，以相对路径按字典序排序，拼接 `sha256 + 两个空格 + POSIX 路径 + 换行`，再计算整体 SHA-256。目录、时间戳和权限不参与；不允许链接。工具入口需另行验证 ELF 架构并设置执行权限。
-
-## 来源与许可
-
-发布脚本及继承的 Artemis Skill 遵循根目录 AGPL-3.0 许可，来源为 [Artemis](https://github.com/x0rz4/Artemis) / [ARTEX](https://github.com/Autumn-27/ARTEX)。Playwright Skill 来源于 Microsoft Playwright CLI，单独保留 Apache-2.0 许可。每个工具 ZIP 包含上游许可证、来源及固定下载摘要；MIT 工具和 GPL-3.0 kscan 按各自许可使用。kscan 对应版本的完整上游源码归档与二进制一同发布，地址和摘要写入清单。
-
-工具仅用于获授权环境。CI 不发起目标扫描。
+已存在的 Release 拒绝覆盖，失败不推进稳定索引。回退稳定渠道见发布脚本说明。

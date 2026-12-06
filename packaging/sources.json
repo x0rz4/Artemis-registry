@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "note": "本仓跟踪并入的社区/第三方索引来源。build_registry 会把 enabled 且可达的来源条目并入 tools.json / skills.json（同名以本仓锁定为准）。inbox 型来源（如 Artemis-tools-skill）承载 Agent 产出的素材，供人工并入。",
+  "sources": [
+    {
+      "name": "artemis-tools-skill",
+      "type": "github",
+      "repo": "x0rz4/Artemis-tools-skill",
+      "branch": "main",
+      "path": "skills",
+      "kind": "inbox",
+      "purpose": "收件箱：Artemis 等 Agent 总结产出的工具用法 / Skill 素材，人工审核后并入本仓 skills/",
+      "license": "AGPL-3.0-only",
+      "enabled": false,
+      "last_merged": ""
+    },
+    {
+      "name": "community-tools-example",
+      "type": "http",
+      "url": "",
+      "kind": "community",
+      "purpose": "示例：第三方发布的 tools.json 清单（type=http 指向清单 URL，或 type=github 指向 owner/repo+path）。留空即不启用。",
+      "license": "",
+      "enabled": false,
+      "last_merged": ""
+    }
+  ]
+}
