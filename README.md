@@ -24,6 +24,7 @@ Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写
 | --- | --- | --- |
 | `catalog-lock.json` | — | **唯一工具清单**：工具 + 版本/上游/许可证 + 安装配方（apt/pip/github/script） |
 | `skills-lock.json` | `skills.json` | Skill 包（`skills/<name>/SKILL.md` + references + LICENSE） |
+| `skills.json` | — | Skill 云更新索引（`skills-lock.json` 的发布副本，纯清单，不含 zip） |
 | `mcp-lock.json` | `mcp.json` | MCP 服务器**配置**（stdio/http/sse；不含可执行体） |
 | `sources.json` | `sources.json` | **社区索引**：本仓跟踪并入的第三方 / 社区来源清单（见下） |
 
@@ -41,6 +42,13 @@ Artemis 官方**唯一**的工具 / Skill / MCP 更新源。负责**自己编写
 4. `LICENSE` 从仓库根复制，登记 `license_sha256`。
 
 方法论型 Skill（如 `vuln-hunting`、`redteam-ops`）不套这个骨架，按自身主题组织，但同样要求 frontmatter 与许可一致。
+
+### stable.json 的 Skill 索引
+
+`channels/stable.json` 必须带 `skills` 引用，指向 `packaging/skills.json`——客户端缺这项会报
+「官方清单地址无效」。`skills.json` 是 `skills-lock.json` 的纯清单副本（`version`/`skills` 结构），
+由 `scripts/gen_skill_index.py` 同步生成；新增/升级 Skill 后必须重跑，否则云更新拿不到新条目
+（`test_skill_index_matches_lock` 会拦下）。不打 zip、不构建 dist，Skill 源码随仓在 `skills/<name>/`。
 
 ### MCP 不重复系统内置预设
 

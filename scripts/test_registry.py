@@ -116,6 +116,34 @@ class SkillPackageTests(unittest.TestCase):
                 self.assertTrue((ROOT / "skills" / name / rel).exists(), f"{name} 引用缺失: {rel}")
 
 
+class SkillIndexTests(unittest.TestCase):
+    """stable.json 必须发布 skills 索引；清单与包要满足客户端 registryCatalog 契约。"""
+
+    RAW = "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/"
+
+    def test_stable_publishes_skills(self):
+        st = json.loads((ROOT / "channels/stable.json").read_text(encoding="utf-8"))
+        ref = st.get("skills", {}).get("url", "")
+        self.assertTrue(ref.startswith(self.RAW), "stable.skills 未指向本仓 packaging/")
+        self.assertEqual(ref[len(self.RAW):], "skills.json", "stable.skills.url 必须是 skills.json")
+
+    def test_skill_index_is_plain_manifest(self):
+        """skills.json 是纯清单：复刻 skills-lock 的 version/skills，不含 zip/assets。"""
+        cat = json.loads((ROOT / "packaging/skills.json").read_text(encoding="utf-8"))
+        self.assertIn("version", cat)
+        self.assertGreater(len(cat["skills"]), 0)
+        for s in cat["skills"]:
+            for key in ("name", "version", "license", "description", "changes", "license_sha256"):
+                self.assertTrue(s.get(key), f"{s.get('name')} 缺 {key}")
+            self.assertNotIn("assets", s, "skills.json 不应带 zip/assets")
+
+    def test_skill_index_matches_lock(self):
+        """skills.json 必须与 skills-lock.json 完全一致（无独立版本）。"""
+        index = json.loads((ROOT / "packaging/skills.json").read_text(encoding="utf-8"))
+        lock = json.loads((ROOT / "packaging/skills-lock.json").read_text(encoding="utf-8"))
+        self.assertEqual(index, lock, "skills.json 与 skills-lock.json 不一致，重跑 scripts/gen_skill_index.py")
+
+
 class McpCatalogTests(unittest.TestCase):
     # 与 Artemis 客户端内置常用预设重名（web/src/components/mcp-presets.tsx 的 name，
     # 对应 server/mcp_local_seeds.go 的 commonMCPPresetNames）。索引再发布会在

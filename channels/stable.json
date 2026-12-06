@@ -8,5 +8,8 @@
   },
   "sources": {
     "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/sources.json"
+  },
+  "skills": {
+    "url": "https://raw.githubusercontent.com/x0rz4/Artemis-registry/main/packaging/skills.json"
   }
 }

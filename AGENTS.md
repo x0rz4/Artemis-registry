@@ -27,6 +27,9 @@
 4. **catalog 里每个工具都要有同名 Skill**：新增工具（二进制）必须同时补 `skills/<tool>/`，否则
    `test_catalog_tools_have_skill` 失败。工具型 Skill 按统一四段骨架写（调用准备 / 参数与示例 / 解释结果 /
    故障与停止），并附 `references/sources.md` 记固定版本依据。
+5. **同步云更新索引**：跑 `python scripts/gen_skill_index.py` 生成 `packaging/skills.json`
+   （`skills-lock.json` 的纯清单副本，不含 zip），`channels/stable.json` 的 `skills` 引用不能缺
+   （`test_skill_index_matches_lock` 校验一致）。
 
 ## 新增一个 MCP 服务器（配置）
 
