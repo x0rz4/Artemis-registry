@@ -50,12 +50,24 @@ def cached_download(asset):
     cache.mkdir(exist_ok=True)
     path = cache / asset["sha256"]
     if not path.exists():
-        temp = path.with_suffix(".part")
+        temp = path.parent / (path.name + ".part")
         try:
             installer.download(asset, temp)
             if installer.sha256(temp) != asset["sha256"]:
                 raise ValueError("Download checksum mismatch")
-            temp.replace(path)
+            # Windows 上刚写完的文件可能仍被占用，重试若干次再 rename。
+            import time
+            last = None
+            for _ in range(20):
+                try:
+                    temp.replace(path)
+                    last = None
+                    break
+                except PermissionError as e:  # WinError 5
+                    last = e
+                    time.sleep(0.15)
+            if last is not None:
+                raise last
         finally:
             temp.unlink(missing_ok=True)
     if installer.sha256(path) != asset["sha256"]:
@@ -73,7 +85,8 @@ def build(release, out, installed_cache=None):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("Output directory must be empty (published releases are immutable)")
-    base = f"https://github.com/{REPO}/releases/download/{release}/"
+    # 纯仓库分发：dist/ 提交进 main，客户端从 raw 拉取（不再打 GitHub Release）。
+    base = f"https://raw.githubusercontent.com/{REPO}/main/dist/"
     tools = json.loads((ROOT / "packaging/tools-lock.json").read_text(encoding="utf-8"))["tools"]
     catalogs = {"tools": {"release": release, "items": []}, "skills": {"release": release, "items": []}}
     for tool in tools:
