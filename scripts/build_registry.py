@@ -118,6 +118,20 @@ def build(release, out, installed_cache=None):
         filename = f"skill-{item['name']}-{item['version']}.zip"
         pack(root, out / filename)
         catalogs["skills"]["items"].append({**item, "assets": [{"platform": "any", "url": base + filename, "sha256": installer.sha256(out / filename), "content_sha256": tree_hash(root), "entry": "SKILL.md"}]})
+    # MCP 目录：纯配置（无 zip 资产）。每项分发一个 MCP server 的登记定义。
+    mcp_lock_path = ROOT / "packaging/mcp-lock.json"
+    if mcp_lock_path.exists():
+        mcp_items = json.loads(mcp_lock_path.read_text(encoding="utf-8"))["items"]
+        catalogs["mcp"] = {"release": release, "items": []}
+        for it in mcp_items:
+            catalogs["mcp"]["items"].append({
+                "id": it["id"], "name": it["name"], "title": it.get("title", ""),
+                "transport": it.get("transport", "stdio"),
+                "command": it.get("command", ""), "args": it.get("args", ""),
+                "url": it.get("url", ""), "env": it.get("env", ""),
+                "requires": it.get("requires", ""),
+                "assets": [],  # 配置型，无二进制
+            })
     index = {"release": release}
     for kind, catalog in catalogs.items():
         filename = kind + ".json"

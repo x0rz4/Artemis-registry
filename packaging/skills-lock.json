@@ -24,6 +24,70 @@
       "description": "ScopeSentry MCP 管理指南",
       "changes": "首批独立发布。修复 SKILL.md 元数据格式。",
       "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "httpx",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "HTTP 探活、标题与技术识别并解释 JSONL 结果",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "naabu",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "主机与端口扫描输入准备、权限依赖与结果交接",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "subfinder",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "子域发现、数据源配置、去重与范围过滤",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "katana",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "爬取范围、深度与 URL/接口结果解释",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "ffuf",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "字典输入、匹配与过滤、结果噪声处理",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "nuclei",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "模板选择与版本、结果证据与错误分类",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "fscan",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "内网综合扫描模块选择、参数核验与结果分类",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "name": "kscan",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "description": "端口与指纹识别、输出解释与架构限制",
+      "changes": "首批工具使用指导（随 Artemis-tools-skill 整理）",
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
     }
   ]
 }

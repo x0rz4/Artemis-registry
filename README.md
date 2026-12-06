@@ -4,6 +4,10 @@ Artemis 官方工具与 Skill 更新源，独立于主程序发布。客户端�
 
 工具版本、下载摘要、架构、上游地址和许可证锁定在 `packaging/tools-lock.json`。首批 linux/amd64 八个工具；linux/arm64 七个（kscan 无该架构）。Skill 源码和版本分别位于 `skills/`、`packaging/skills-lock.json`。
 
+MCP 服务器作为【配置】清单一并分发（`packaging/mcp-lock.json` → Release 的 `mcp.json`，稳定索引新增可选 `mcp` 引用）；客户端按 name 幂等登记、默认禁用、保留用户 env，不绕过健康检查与按 Agent 授权可见。MCP 只分发定义，不含可执行体。
+
+社区共识知识库（渗透方法论/工具用法/处置经验）由独立仓库 [Artemis-knowledge](https://github.com/x0rz4/Artemis-knowledge) 发布，客户端从它自己的 `channels/stable.json` 的 `consensus` 引用读取，不并入本仓 tools/skills/mcp 清单。
+
 ## 发布
 
 1. 修改锁文件中的明确版本、上游 URL、SHA-256、许可证与更新内容，禁止使用上游 latest。
